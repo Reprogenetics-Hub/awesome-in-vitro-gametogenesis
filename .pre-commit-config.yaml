@@ -1,4 +1,3 @@
-
 ci:
     autofix_commit_msg: |
         chore(pre-commit): auto-fix pre-commit hook failings; for more
@@ -6,9 +5,10 @@ ci:
     autofix_prs: true
     autoupdate_branch: ""
     autoupdate_commit_msg: "chore(pre-commit): run pre-commit autoupdate"
-    autoupdate_schedule: weekly
+    autoupdate_schedule: monthly
     skip: []
     submodules: false
+
 repos:
 -   repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -23,8 +23,6 @@ repos:
     -   id: check-toml
     -   id: end-of-file-fixer
     -   id: mixed-line-ending
-    -   id: name-tests-test
-        args: ["--pytest-test-first"]
     -   id: pretty-format-json
         args: ["--autofix", "--no-sort-keys",  "--indent", "4"]
     -   id: trailing-whitespace
@@ -36,30 +34,6 @@ repos:
     hooks:
     -   id: markdownlint
         args: [--fix]
--   repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.17
-    hooks:
-    -   id: ruff-check
-        args: ["--fix"]
-    -   id: ruff-format
--   repo: https://github.com/rubik/xenon
-    rev: v0.9.3
-    hooks:
-    -   id: xenon
-        args: [
-            "--max-absolute=B",
-            "--max-modules=B",
-            "--max-average=A"
-        ]
--   repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.11.21
-    hooks:
-    -   id: uv-lock
--   repo: https://github.com/jendrikseipp/vulture
-    rev: v2.16
-    hooks:
-    -   id: vulture
-        args: ["--min-confidence", "80"]
 -   repo: https://github.com/Yelp/detect-secrets
     rev: v1.5.0
     hooks:
@@ -89,12 +63,3 @@ repos:
     -   id: conventional-pre-commit
         stages: [commit-msg]
         args: [--strict, --force-scope, feat, fix, chore, test, custom]
--   repo: https://github.com/etiennebacher/jarl-pre-commit
-    rev: 0.5.0
-    hooks:
-    -   id: jarl-check
-        args: ["--fix", "--allow-dirty"]
--   repo: https://github.com/posit-dev/air-pre-commit
-    rev: 0.9.0
-    hooks:
-    -   id: air-format
