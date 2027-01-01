@@ -1,5 +1,6 @@
 
 [default.extend-words]
+WNT = "WNT"  # WNT signalling pathway
 # words that should not be corrected
 
 
